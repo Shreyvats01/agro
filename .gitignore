@@ -1,0 +1,18 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# Tools
+node_modules/
+.vercel/
+.vscode/*
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

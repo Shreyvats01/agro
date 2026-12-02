@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Team dashboard | Hill Farms & Wildlife Survey</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e7ece8">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="dash-body">
+
+  <!-- Sign in -->
+  <main class="login" id="login" hidden>
+    <div class="login-panel">
+      <a class="wordmark" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#1c2e26" stroke-width="1.4"><path d="M16 4.5c6.8 0 12.5 4.6 12.5 11s-5.4 12-12.5 12S3.5 22.3 3.5 16.2 9.2 4.5 16 4.5Z"/><path d="M16.5 9.5c4 0 7.3 2.7 7.3 6.3s-3.2 6.8-7.3 6.8-7.6-2.9-7.6-6.6 3.6-6.5 7.6-6.5Z"/></g><circle cx="16.5" cy="15.8" r="2.4" fill="#b4304a"/></svg>
+        <span data-config="title">Hill Farms &amp; Wildlife Survey</span>
+      </a>
+      <h1>Team dashboard</h1>
+      <p>Sign in with the account your guide teacher created for you.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit" id="login-btn">Sign in</button>
+        <p class="notice" id="login-msg" role="alert" hidden></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="dash-head">
+      <div class="left">
+        <a class="wordmark" href="./" aria-label="Go to the survey">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#1c2e26" stroke-width="1.4"><path d="M16 4.5c6.8 0 12.5 4.6 12.5 11s-5.4 12-12.5 12S3.5 22.3 3.5 16.2 9.2 4.5 16 4.5Z"/><path d="M16.5 9.5c4 0 7.3 2.7 7.3 6.3s-3.2 6.8-7.3 6.8-7.6-2.9-7.6-6.6 3.6-6.5 7.6-6.5Z"/></g><circle cx="16.5" cy="15.8" r="2.4" fill="#b4304a"/></svg>
+          <span data-config="title">Hill Farms &amp; Wildlife Survey</span>
+        </a>
+        <span class="live" id="live" title="New responses appear automatically"><span class="dot"></span><span id="live-text">Connecting</span></span>
+      </div>
+      <div class="right">
+        <button class="btn btn-ghost" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn btn-ghost" type="button" id="csv-btn">Download CSV</button>
+        <button class="btn btn-ghost" type="button" id="json-btn">Download JSON</button>
+        <button class="btn btn-quiet" type="button" id="logout-btn">Sign out</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <div class="dash-title">
+        <div>
+          <h1>Responses</h1>
+          <p id="subtitle">Loading…</p>
+        </div>
+        <div class="filters">
+          <label class="visually-hidden" for="f-district">District</label>
+          <select class="select" id="f-district"><option value="">All districts</option></select>
+          <label class="visually-hidden" for="f-period">Period</label>
+          <select class="select" id="f-period">
+            <option value="">All time</option>
+            <option value="1">Today</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+          </select>
+          <label class="visually-hidden" for="f-by">Collected by</label>
+          <select class="select" id="f-by"><option value="">Everyone</option></select>
+        </div>
+      </div>
+
+      <section class="stats" id="stats" aria-label="Summary"></section>
+      <section class="charts" id="charts" aria-label="Charts"></section>
+
+      <section class="table-wrap" aria-labelledby="table-title">
+        <div class="table-tools">
+          <h2 id="table-title">All responses</h2>
+          <label class="visually-hidden" for="search">Search responses</label>
+          <input class="input" id="search" type="search" placeholder="Search village, name or reference">
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Submitted</th><th scope="col">Reference</th><th scope="col">Village</th><th scope="col">District</th><th scope="col">Collected by</th><th scope="col">Crop damage</th><th scope="col">Harvest lost</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty" hidden></div>
+        <div class="table-foot"><span id="table-count"></span><button class="btn btn-ghost" type="button" id="more-btn" hidden>Show more</button></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Response detail -->
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div><h2 id="drawer-title"></h2><p id="drawer-sub"></p></div>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <button class="btn btn-danger" type="button" id="delete-btn">Delete response</button>
+      <button class="btn btn-ghost" type="button" id="drawer-done">Close</button>
+    </div>
+  </aside>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

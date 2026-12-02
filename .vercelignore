@@ -1,0 +1,6 @@
+# Vercel builds with the Environment Variables from its dashboard, never your local .env
+.env
+.env.*
+!.env.example
+dist/
+node_modules/

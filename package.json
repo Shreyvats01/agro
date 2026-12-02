@@ -1,0 +1,16 @@
+{
+  "name": "hill-farms-wildlife-survey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Survey website for an NCSC project on wildlife damage and farmland degradation in hilly regions. Stores responses in Supabase.",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
